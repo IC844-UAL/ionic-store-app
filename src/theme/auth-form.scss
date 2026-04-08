@@ -1,0 +1,95 @@
+// Shared card + field styles for login / add-product (matches ui-design-style input tokens)
+
+.page-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-md);
+  padding: 24px;
+}
+
+.login-card h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--app-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.login-card .subtitle {
+  margin: 0 0 20px;
+  color: var(--app-text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.login-form {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  --background: var(--app-surface-muted);
+  --border-radius: var(--app-radius-md);
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  --min-height: auto;
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  overflow: hidden;
+}
+
+.field.ion-focused-within {
+  border-color: var(--app-brand);
+  box-shadow: var(--app-focus);
+}
+
+.field ion-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--app-text-primary);
+  margin-bottom: 4px;
+}
+
+.field ion-input,
+.field ion-textarea {
+  --padding-top: 4px;
+  --padding-bottom: 10px;
+  --color: var(--app-text-primary);
+  --placeholder-color: var(--app-text-tertiary);
+  font-size: 15px;
+}
+
+.field ion-textarea {
+  min-height: 88px;
+}
+
+.error-text {
+  color: var(--app-danger);
+  font-size: 13px;
+  margin: -2px 4px 2px;
+}
+
+.submit-btn {
+  margin-top: 8px;
+  --background: var(--app-brand);
+  --background-hover: var(--app-brand-hover);
+  --background-activated: var(--app-brand-hover);
+  --color: var(--app-brand-contrast);
+  --border-radius: var(--app-radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  min-height: 44px;
+}

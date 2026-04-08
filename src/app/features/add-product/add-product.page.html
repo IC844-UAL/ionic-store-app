@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Anadir producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    <section class="login-card">
+      <h1>Nuevo producto</h1>
+      <p class="subtitle">Completa los datos para agregarlo a tu lista.</p>
+
+      <form [formGroup]="productForm" (ngSubmit)="addProduct()" class="login-form">
+        <ion-item lines="none" class="field">
+          <ion-label position="stacked">Nombre del producto</ion-label>
+          <ion-input formControlName="name" placeholder="Ej. Camiseta deportiva"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="field">
+          <ion-label position="stacked">Descripcion</ion-label>
+          <ion-textarea formControlName="description" autoGrow="true" placeholder="Detalles del producto"></ion-textarea>
+        </ion-item>
+
+        <ion-item lines="none" class="field">
+          <ion-label position="stacked">URL de la imagen</ion-label>
+          <ion-input formControlName="imageUrl" placeholder="https://..."></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" fill="solid" type="submit" [disabled]="productForm.invalid" class="submit-btn">
+          Guardar producto
+        </ion-button>
+      </form>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis productos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" aria-label="Cerrar sesion">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="list-shell">
+    <div class="intro">
+      <h2>Tu inventario</h2>
+      <p>Consulta, revisa y agrega productos rapidamente.</p>
+    </div>
+
+    <ion-list lines="none" class="products-list">
+    @for (product of productService.products(); track product.id) {
+      <ion-item class="product-item">
+        <ion-thumbnail slot="start">
+          <img [src]="product.imageUrl" [alt]="product.name" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ product.name }}</h2>
+          <p>{{ product.description }}</p>
+        </ion-label>
+      </ion-item>
+    } @empty {
+      <div class="empty-state">
+        <h3>Aun no hay productos</h3>
+        <p>Empieza creando tu primer producto.</p>
+        <ion-button (click)="goToAddProduct()">Anadir producto</ion-button>
+      </div>
+    }
+    </ion-list>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="goToAddProduct()" aria-label="Anadir producto">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

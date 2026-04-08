@@ -1,9 +1,14 @@
-// This file can be replaced during build by using the `fileReplacements` array.
-// `ng build` replaces `environment.ts` with `environment.prod.ts`.
-// The list of file replacements can be found in `angular.json`.
-
 export const environment = {
-  production: false
+  production: false,
+  firebase: {
+    apiKey: "AIzaSyBldIsIPX5JNSrgApmQNHZI7VTIP411nFM",
+    authDomain: "storeapp-ae4e3.firebaseapp.com",
+    projectId: "storeapp-ae4e3",
+    storageBucket: "storeapp-ae4e3.firebasestorage.app",
+    messagingSenderId: "605184085159",
+    appId: "1:605184085159:web:ff9dc897a57a2522485f82",
+    measurementId: "G-P3XM2ZB15K"
+  }
 };
 
 /*

@@ -1,0 +1,30 @@
+<ion-content>
+  <div class="page-shell">
+    <section class="login-card">
+      <h1>Bienvenido</h1>
+      <p class="subtitle">Inicia sesion para gestionar tus productos.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+        <ion-item lines="none" class="field">
+          <ion-label position="stacked">Correo Electronico</ion-label>
+          <ion-input type="email" formControlName="email" placeholder="tu@email.com"></ion-input>
+        </ion-item>
+        <ion-text class="error-text" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          Ingresa un correo valido.
+        </ion-text>
+
+        <ion-item lines="none" class="field">
+          <ion-label position="stacked">Contrasena</ion-label>
+          <ion-input type="password" formControlName="password" placeholder="Minimo 6 caracteres"></ion-input>
+        </ion-item>
+        <ion-text class="error-text" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          La contrasena debe tener al menos 6 caracteres.
+        </ion-text>
+
+        <ion-button expand="block" fill="solid" type="submit" [disabled]="loginForm.invalid" class="submit-btn">
+          Iniciar sesion
+        </ion-button>
+      </form>
+    </section>
+  </div>
+</ion-content>

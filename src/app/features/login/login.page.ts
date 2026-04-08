@@ -49,10 +49,45 @@ export class LoginPage {
         this.router.navigate(["/products"]); 
       }, 2000);
     } catch (error) {
-      this.showErrorMessage('Error en la autenticación: ' + (error as any).message); 
+      this.showErrorMessage(this.getLoginErrorMessage(error));
     } finally {
       await loading.dismiss(); 
     }
+  }
+
+  /**
+   * Mensajes en español según el código de error de Firebase Auth.
+   */
+  private getLoginErrorMessage(error: unknown): string {
+    const code =
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      typeof (error as { code: unknown }).code === 'string'
+        ? (error as { code: string }).code
+        : '';
+
+    const messages: Record<string, string> = {
+      'auth/user-not-found': 'No existe una cuenta con este correo electrónico.',
+      'auth/wrong-password': 'La contraseña es incorrecta.',
+      'auth/invalid-email': 'El correo electrónico no es válido.',
+      'auth/user-disabled': 'Esta cuenta ha sido deshabilitada. Contacta con soporte.',
+      'auth/too-many-requests':
+        'Demasiados intentos fallidos. Espera unos minutos e inténtalo de nuevo.',
+      'auth/network-request-failed':
+        'Error de red. Comprueba tu conexión e inténtalo de nuevo.',
+      // Firebase unifica a veces credenciales incorrectas en un solo código:
+      'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+      'auth/invalid-login-credentials': 'Correo o contraseña incorrectos.',
+      'auth/operation-not-allowed':
+        'Este método de inicio de sesión no está habilitado en el proyecto.',
+    };
+
+    if (code && messages[code]) {
+      return messages[code];
+    }
+
+    return 'No se pudo iniciar sesión. Verifica tus datos e inténtalo de nuevo.';
   }
 
   async showErrorMessage(message: string) {

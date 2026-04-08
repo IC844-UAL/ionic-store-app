@@ -6,6 +6,8 @@ import {
   where,
   addDoc,
   collectionData,
+  doc,
+  deleteDoc,
 } from '@angular/fire/firestore';
 import { toSignal } from '@angular/core/rxjs-interop'; 
 import { AuthService } from './auth';
@@ -46,5 +48,11 @@ export class ProductService {
       ...product,
       userId: uid
     });
+  }
+
+  async deleteProduct(productId: string): Promise<void> {
+    const uid = this.authService.getUID();
+    if (!uid) throw new Error('No hay usuario autenticado');
+    await deleteDoc(doc(this.firestore, 'products', productId));
   }
 }

@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (product(); as p) {
+    <div class="detail-shell">
+      <div class="hero">
+        <img [src]="p.imageUrl" [alt]="p.name" />
+      </div>
+      <div class="body">
+        <h1>{{ p.name }}</h1>
+        <p class="description">{{ p.description }}</p>
+        <ion-button expand="block" color="danger" fill="outline" (click)="confirmDelete()">
+          <ion-icon slot="start" name="trash-outline"></ion-icon>
+          Eliminar producto
+        </ion-button>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>Producto no encontrado</h2>
+      <p>Este producto no existe o ya no está disponible.</p>
+      <ion-button (click)="goBack()">Volver al listado</ion-button>
+    </div>
+  }
+</ion-content>

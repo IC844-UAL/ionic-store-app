@@ -33,6 +33,11 @@ export class ProductsPage {
     this.router.navigate(['/add-product']); 
   }
 
+  openProduct(id: string) {
+    this.clearFocus();
+    this.router.navigate(['/products', id]);
+  }
+
   logout() {
     this.clearFocus();
     this.authService.logout(); 
